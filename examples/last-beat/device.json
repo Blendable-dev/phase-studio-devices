@@ -1,0 +1,85 @@
+{
+  "id": "phase-examples.last-beat",
+  "name": "Last beat",
+  "maker": "Phase examples",
+  "type": "effect",
+  "remix": true,
+  "tail": "none",
+  "controls": [
+    {
+      "id": "shrink",
+      "label": "Shrink",
+      "description": "How much shorter each repeat is than the one before.",
+      "max": 60,
+      "unit": "%",
+      "initial": 25
+    },
+    {
+      "id": "slice",
+      "label": "Slice",
+      "description": "The part that repeats, as long as this note.",
+      "choices": ["quarter", "eighth", "sixteenth"],
+      "initial": 1
+    },
+    {
+      "id": "length",
+      "label": "Beats",
+      "description": "How many beats at the end of the bar repeat.",
+      "choices": ["one", "two", "four"],
+      "initial": 0
+    },
+    {
+      "id": "every",
+      "label": "Bars",
+      "description": "It happens in the last one of this many bars.",
+      "choices": ["one", "two", "four", "eight"],
+      "initial": 1
+    },
+    {
+      "id": "mix",
+      "label": "Dry/wet",
+      "description": "Blend the repeats with the sound as it came in.",
+      "max": 100,
+      "unit": "%",
+      "initial": 100
+    }
+  ],
+  "compact": ["shrink", "slice", "every"],
+  "reading": {
+    "label": "Repeat",
+    "description": "How long the present repeat is, compared with the first one.",
+    "unit": "%",
+    "max": 100
+  },
+  "card": {
+    "large": [
+      { "type": "drawing", "width": 200 },
+      { "type": "knob", "controls": ["shrink"] },
+      { "type": "list", "controls": ["slice"] },
+      { "type": "buttons", "controls": ["length"] },
+      { "type": "group", "label": "When" },
+      { "type": "list", "controls": ["every"] },
+      { "type": "knob", "controls": ["mix"] }
+    ],
+    "small": [
+      { "type": "drawing", "width": 120 },
+      { "type": "knob", "controls": ["shrink"] },
+      { "type": "list", "controls": ["slice"] }
+    ]
+  },
+  "screen": {
+    "width": 520,
+    "height": 260,
+    "parts": [
+      { "type": "drawing", "x": 0, "y": 0, "width": 520, "height": 200 },
+      { "type": "knob", "controls": ["shrink"], "x": 10, "y": 210 },
+      { "type": "list", "controls": ["slice"], "x": 140, "y": 210 },
+      { "type": "list", "controls": ["every"], "x": 270, "y": 210 },
+      { "type": "value", "x": 400, "y": 210 }
+    ]
+  },
+  "help": {
+    "en": "Repeats the end of a bar in slices that get shorter and shorter. Put it on drums, choose an eighth as Slice and turn Shrink up. At 0% every repeat is as long as the first one. It happens in the last one of so many Bars.",
+    "nl": "Herhaalt het einde van een maat in stukjes die steeds korter worden. Zet het op drums, kies eighth bij Slice en draai Shrink omhoog. Bij 0% is elke herhaling even lang als de eerste. Het gebeurt in de laatste maat van het aantal bij Bars."
+  }
+}

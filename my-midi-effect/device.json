@@ -1,0 +1,22 @@
+{
+  "id": "your-name.my-midi-effect",
+  "name": "My MIDI effect",
+  "maker": "Your name",
+  "type": "midi",
+  "remix": true,
+  "tail": "none",
+  "controls": [
+    {
+      "id": "octave",
+      "label": "Octave",
+      "description": "How hard the added octave plays.",
+      "max": 100,
+      "unit": "%",
+      "initial": 70,
+      "perNote": true
+    }
+  ],
+  "help": {
+    "en": "Say here what your device does and what to try first."
+  }
+}

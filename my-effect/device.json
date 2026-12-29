@@ -1,0 +1,45 @@
+{
+  "id": "your-name.my-effect",
+  "name": "My effect",
+  "maker": "Your name",
+  "type": "effect",
+  "remix": true,
+  "tail": "none",
+  "controls": [
+    {
+      "id": "amount",
+      "label": "Amount",
+      "description": "How hard the sound is pushed into the curve.",
+      "max": 100,
+      "unit": "%",
+      "initial": 30
+    },
+    {
+      "id": "mix",
+      "label": "Dry/wet",
+      "description": "Blend with the sound as it came in.",
+      "max": 100,
+      "unit": "%",
+      "initial": 100
+    }
+  ],
+  "card": {
+    "large": [
+      {
+        "type": "spectrum",
+        "width": 200
+      },
+      {
+        "type": "knob",
+        "controls": ["amount"]
+      },
+      {
+        "type": "knob",
+        "controls": ["mix"]
+      }
+    ]
+  },
+  "help": {
+    "en": "Say here what your device does and what to try first."
+  }
+}

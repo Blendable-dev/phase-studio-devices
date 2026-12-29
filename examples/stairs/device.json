@@ -1,0 +1,59 @@
+{
+  "id": "phase-examples.stairs",
+  "name": "Stairs",
+  "maker": "Phase examples",
+  "type": "midi",
+  "remix": true,
+  "tail": "none",
+  "controls": [
+    {
+      "id": "rate",
+      "label": "Rate",
+      "description": "How long each step takes.",
+      "choices": ["quarter", "eighth", "sixteenth", "thirtySecond"],
+      "initial": 2
+    },
+    {
+      "id": "way",
+      "label": "Way",
+      "description": "The order in which the notes of the chord play.",
+      "choices": ["up", "down", "both"],
+      "initial": 0
+    },
+    {
+      "id": "octaves",
+      "label": "Octaves",
+      "description": "Over how many octaves the stairs run.",
+      "min": 1,
+      "max": 3,
+      "whole": true,
+      "initial": 1
+    },
+    {
+      "id": "length",
+      "label": "Length",
+      "description": "How much of its step a note sounds.",
+      "min": 5,
+      "max": 100,
+      "unit": "%",
+      "initial": 60
+    }
+  ],
+  "card": {
+    "large": [
+      { "type": "list", "controls": ["rate"] },
+      { "type": "buttons", "controls": ["way"] },
+      { "type": "group", "label": "Steps" },
+      { "type": "knob", "controls": ["octaves"] },
+      { "type": "knob", "controls": ["length"] }
+    ],
+    "small": [
+      { "type": "list", "controls": ["rate"] },
+      { "type": "buttons", "controls": ["way"] }
+    ]
+  },
+  "help": {
+    "en": "Plays the notes that you hold one after the other. Hold a chord, choose a rate and a way. The steps follow the bars and the swing of the song, so they stay in place when you press a key late.",
+    "nl": "Speelt de noten die je vasthoudt een voor een. Houd een akkoord vast en kies een snelheid en een richting. De stappen volgen de maat en de swing van het nummer, dus ze blijven op hun plek als je een toets te laat indrukt."
+  }
+}

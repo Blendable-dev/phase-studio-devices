@@ -1,0 +1,24 @@
+{
+  "id": "your-name.my-instrument",
+  "name": "My instrument",
+  "maker": "Your name",
+  "type": "instrument",
+  "remix": true,
+  "tail": "none",
+  "controls": [
+    {
+      "id": "release",
+      "label": "Release",
+      "description": "How long a note takes to fade after you let go.",
+      "min": 0.01,
+      "max": 5,
+      "scale": "log",
+      "unit": "s",
+      "initial": 0.2,
+      "perNote": true
+    }
+  ],
+  "help": {
+    "en": "Say here what your device does and what to try first."
+  }
+}

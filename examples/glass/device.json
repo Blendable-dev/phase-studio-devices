@@ -1,0 +1,97 @@
+{
+  "id": "phase-examples.glass",
+  "name": "Glass",
+  "maker": "Phase examples",
+  "type": "instrument",
+  "remix": true,
+  "tail": "none",
+  "phrase": {
+    "beats": 8,
+    "octave": 4,
+    "notes": [
+      { "at": 0, "length": 0.5, "degree": 0 },
+      { "at": 0.75, "length": 0.5, "degree": 2, "velocity": 80 },
+      { "at": 1.5, "length": 0.5, "degree": 4, "velocity": 90 },
+      { "at": 2.5, "length": 1, "degree": 7, "velocity": 110 },
+      { "at": 4, "length": 4, "degree": -7, "velocity": 90 },
+      { "at": 4, "length": 4, "degree": 0, "velocity": 80 },
+      { "at": 4, "length": 4, "degree": 2, "velocity": 80 },
+      { "at": 4, "length": 4, "degree": 4, "velocity": 80 }
+    ]
+  },
+  "controls": [
+    {
+      "id": "bright",
+      "label": "Bright",
+      "description": "How many overtones a note starts with.",
+      "max": 100,
+      "unit": "%",
+      "initial": 35
+    },
+    {
+      "id": "shape",
+      "label": "Shape",
+      "description": "Which overtones those are.",
+      "choices": ["warm", "hollow", "bell"],
+      "initial": 1
+    },
+    {
+      "id": "attack",
+      "label": "Attack",
+      "description": "How long a note takes to reach its full level.",
+      "min": 0.001,
+      "max": 2,
+      "scale": "log",
+      "unit": "s",
+      "initial": 0.004
+    },
+    {
+      "id": "decay",
+      "label": "Decay",
+      "description": "How long it then takes to fall to Sustain.",
+      "min": 0.02,
+      "max": 8,
+      "scale": "log",
+      "unit": "s",
+      "initial": 1.2
+    },
+    {
+      "id": "sustain",
+      "label": "Sustain",
+      "description": "The level that stays while you hold the key.",
+      "max": 100,
+      "unit": "%",
+      "initial": 25
+    },
+    {
+      "id": "release",
+      "label": "Release",
+      "description": "How long a note takes to fade after you let go.",
+      "min": 0.01,
+      "max": 8,
+      "scale": "log",
+      "unit": "s",
+      "initial": 0.5
+    }
+  ],
+  "compact": ["bright", "decay", "release"],
+  "card": {
+    "large": [
+      { "type": "surface", "controls": ["decay", "bright"], "width": 180 },
+      { "type": "knob", "controls": ["bright"] },
+      { "type": "buttons", "controls": ["shape"] },
+      { "type": "group", "label": "Envelope" },
+      { "type": "knob", "controls": ["attack"] },
+      { "type": "knob", "controls": ["decay"] },
+      { "type": "knob", "controls": ["sustain"] },
+      { "type": "knob", "controls": ["release"] }
+    ],
+    "small": [
+      { "type": "surface", "controls": ["decay", "bright"], "width": 140 }
+    ]
+  },
+  "help": {
+    "en": "A small synth between a bell and an electric piano. Drag in the field: to the right a note fades more slowly, upward it starts brighter. Harder notes are brighter too. Turn Attack and Sustain up for a pad.",
+    "nl": "Een kleine synth tussen een bel en een elektrische piano. Sleep in het veld: naar rechts klinkt een noot langer uit, omhoog begint die helderder. Hardere noten zijn ook helderder. Draai Attack en Sustain omhoog voor een pad."
+  }
+}
