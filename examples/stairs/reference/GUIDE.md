@@ -7,12 +7,10 @@ device files that the engine includes. Commit both. After a change run
 The source is [AssemblyScript](https://www.assemblyscript.org), which reads like
 TypeScript. `src/device.ts` holds what every device shares, `src/instrument.ts` what instruments add and `src/notes.ts` what MIDI effects add. A device brings its own
 maths, so it gives the same samples on every computer.
-ADR 0125 explains why.
 
 ## What a device file holds
 
 One WebAssembly file with the program and three named parts in JSON.
-ADR 0127 explains the choice.
 
 | Part           | Contents                                                                                 |
 | -------------- | ---------------------------------------------------------------------------------------- |
@@ -41,7 +39,7 @@ so let that fade when the input stays silent.
 A project names the `version` of a device. Studio only plays the version it has, so a
 higher number makes older projects lose that device. One of our own effects can get another control
 without that, last in the list and named under `ADDED` in `production/format.rs`. Its `initial` has to
-sound exactly as before, because older projects take it (ADR 0148).
+sound exactly as before, because older projects take it.
 
 An effect that listens to another track or pad, such as a compressor that ducks, says in `side` what it does
 with that sound. See [Side input](#side-input).
@@ -51,8 +49,7 @@ with a `label`, a `description`, a `unit`, a `min` and a `max`. See [A value on 
 
 A MIDI effect whose notes can go on after their keys, such as one with a Hold control, says `"holds": true`. See [MIDI effects](#midi-effects).
 
-An instrument can bring a short `phrase`, which a producer hears while choosing a track preset with it, before there are any notes
-(ADR 0265). Show what makes the sound special, for example short notes and then one that rings:
+An instrument can bring a short `phrase`, which a producer hears while choosing a track preset with it, before there are any notes. Show what makes the sound special, for example short notes and then one that rings:
 
 ```json
 "phrase": {
@@ -78,18 +75,16 @@ the list Studio takes the first six. The producer can choose others.
 
 ## A device from somebody else
 
-Studio opens an effect, an instrument or a MIDI effect from a file that ends in `.phasedevice` in the Devices folder
-(ADR 0135). It is the same file as in `built/` with
+Studio opens an effect, an instrument or a MIDI effect from a file that ends in `.phasedevice` in the Devices folder. It is the same file as in `built/` with
 another ending, at most 4 MiB. Give it an `id` of its own, for example `mia.level`, and a higher
 `version` for each change that you share. Studio counts that itself for a device from `makeDevice` or a
 folder below, where a `version` in the description is refused. The project carries the file, so a song keeps
-the device that was added. A newer version takes over the settings by the `id` of each control
-(ADR 0142), so never rename one. Name the blend of dry and wet `mix`. It then starts at 100 on a return.
+the device that was added. A newer version takes over the settings by the `id` of each control, so never rename one. Name the blend of dry and wet `mix`. It then starts at 100 on a return.
 
 ## Making one in a folder
 
 **Create effect**, **Create instrument** and **Create MIDI effect** in Studio make a folder in the Devices folder with one of
-the examples below, this guide and the shared files (ADR 0168). Studio builds it after each
+the examples below, this guide and the shared files. Studio builds it after each
 save and writes the outcome to `build.txt`. `device.json` is the description without the source, and holds the help in `help`.
 The program is `main.ts`, which can import other `.ts` files beside it.
 
@@ -109,8 +104,7 @@ The starters are in `starters/`. Their text is the same as the examples, and a t
 
 ## Making one with an assistant
 
-An assistant reads this guide through `readDevice` and sends the parts to `makeDevice`
-(ADR 0136). One source file imports the others and exports the
+An assistant reads this guide through `readDevice` and sends the parts to `makeDevice`. One source file imports the others and exports the
 program. A small one looks like this, with the controls `amount` and `mix`:
 
 ```ts
@@ -272,8 +266,6 @@ export function process(frames: i32): void {
 - The delay may not depend on the recording. Neither may what the device does depend on when it was put in the song.
 - `trials/room.ts` puts the sound in a recorded room of at most half a second.
 
-ADR 0266 explains the choices.
-
 ### A MIDI effect
 
 A MIDI effect has the `type` `midi`. It gets the notes of a track and gives other notes to the instrument. `addInsert` puts it before the
@@ -324,7 +316,6 @@ same file does that in 20 ms, and `src/synth.ts` shows it.
 
 A note that a MIDI effect plays brings the values of the note that it came from to every device behind it. In `noteOn` and `noteOff` that is the note of that call. When you play later,
 in `process`, first call `comesFrom(number)` from `src/notes.ts` with the number of that note, as `src/arpeggiator.ts` does. Without it the new note follows the knobs.
-ADR 0264 explains the choices.
 
 ## What a program offers
 
@@ -367,7 +358,6 @@ The producer chooses the track or pad, on the card of the device. Studio takes t
 its fader, mute and solo, so a silent kick still ducks the bass. It arrives on the same frame as the input of
 the device, whatever takes time on either way. Without a choice the device finds its own input there. When the chosen strip
 has been removed, it finds silence. The device may only read it. An instrument has no side input.
-ADR 0147 explains the choices.
 
 ### A value on the card
 
@@ -381,7 +371,6 @@ A device with a `reading` also exports `readingAt()`, the place of one `f64`. Im
 Zero is a device at rest and has to lie in the range. Give the value that was farthest from zero in the frames of
 this call. The card shows the farthest one since it last looked, together with the sound that is heard. The value is only
 for the eye. It isn't saved, and an instrument has none.
-ADR 0158 explains the choices.
 
 ### Delay
 
@@ -421,7 +410,7 @@ Notes come between two calls of `process`, exactly on their frame. An instrument
 
 Studio stops an instrument when both `sounding()` and `ringing()` give 0, so without `ringing()` an echo inside it is cut off. A
 performance goes on in the export until then, for at most 60 seconds. Everything has to fall silent within half a minute after the
-last note, and what rings within a second after `choke()`. ADR 0206 explains the choices.
+last note, and what rings within a second after `choke()`.
 
 An instrument may import one function, `phase.read(voice, sound, start, end, speed, places, heard, frames)`.
 Studio then reads a part of a recording at the places that the program lists, 64-bit and counted from `start`,
@@ -476,8 +465,6 @@ const step = Math.floor(song[1] * 4 + 1e-6);
 const plays = chance(step) >= 0.33;
 ```
 
-ADR 0205 explains the choices.
-
 ### MIDI effects
 
 A file of `type` `midi` hears no sound, so it has no `audioAt`. Its program also exports:
@@ -498,7 +485,6 @@ A pitch outside 0 to 127 is left out, and so is one below the lowest key of a tr
 within half a minute after the last `noteOff`, unless the description says `"holds": true`. Studio ends held notes at Stop, when another clip
 or none plays, and at the end of an export. It then calls `choke()`, after which nothing may start until the next `noteOn`. A clip that comes round doesn't end them. When a
 Hold control is turned off, end what no key holds in the next `process`. What is played in `start`, `change` or `choke` counts for nothing. State a delay of 0. It has no side input and no `reading`.
-ADR 0163 explains the choices, and ADR 0203 the numbers.
 
 ## The card and the full interface
 
@@ -560,7 +546,7 @@ A screen says how large it is, from 240 by 120 to 1600 by 1000. Every part then 
 
 A later part lies on top. A knob, list, buttons, switch, value or group needs 100 by 40. The others say their `width` and `height`, and are
 at least 60 by 40. Studio scales the whole. Everything on a screen has to be a control too, because the screen can stay closed.
-Without `parts` the screen is one drawing. ADR 0258 explains the choices.
+Without `parts` the screen is one drawing.
 
 ## Draw something yourself
 
@@ -614,7 +600,6 @@ parts of its path, one that glows 1,000 more, and all of them together at most 2
 something or turns the text around. Studio stops a
 screen that breaks a rule and offers to open it again. The sound goes on.
 A drawing on a card that breaks gives its controls back.
-ADR 0164 explains the choices.
 
 ## Limits
 
@@ -648,7 +633,7 @@ ADR 0164 explains the choices.
   itself heard more than 1,000 in the last 30 seconds may go beyond. Studio then keeps its sound within the limit.
 
 A program that breaks one of these is silent until Play or an edit starts it again. Studio names
-it meanwhile and stops any export (ADR 0134).
+it meanwhile and stops any export.
 
 The sign of a number that is "not a number" can differ between processors. Never
 read its bits.
